@@ -33,9 +33,35 @@ The repository is organized according to the standard agent skill format:
 
 ---
 
-## Prerequisites & Installation
+## One-Click Installation
 
-To use this skill, make sure the following dependencies are installed:
+You can install this skill and its dependencies (Node.js, `jq`, and `fig2json`) via a single command. Choose the correct command for your operating system and scope:
+
+### Windows (PowerShell)
+* **User/Global Scope** (Installs to `~/.agents/skills/`):
+  ```powershell
+  irm https://raw.githubusercontent.com/whiterabb17/figma-local-analyzer/main/install.ps1 | iex
+  ```
+* **Project Scope** (Installs to `./.agents/skills/` of your current directory):
+  ```powershell
+  & { irm https://raw.githubusercontent.com/whiterabb17/figma-local-analyzer/main/install.ps1 | iex } -Scope project
+  ```
+
+### macOS / Linux (Bash)
+* **User/Global Scope** (Installs to `~/.agents/skills/`):
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/whiterabb17/figma-local-analyzer/main/install.sh | bash
+  ```
+* **Project Scope** (Installs to `./.agents/skills/` of your current directory):
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/whiterabb17/figma-local-analyzer/main/install.sh | bash -s -- --scope project
+  ```
+
+---
+
+## Manual Prerequisites & Installation
+
+If you prefer to install dependencies manually:
 
 ### 1. Node.js
 Required to run the `fig2json` converter via `npx`.
